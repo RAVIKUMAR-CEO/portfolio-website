@@ -9,6 +9,13 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
+    // Close menu when clicked outside
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.nav-container') && navMenu) {
+            navMenu.style.display = 'none';
+        }
+    });
+
     // Close menu when a link is clicked
     const navLinks = document.querySelectorAll('.nav-link');
     navLinks.forEach(link => {
@@ -151,7 +158,7 @@ document.addEventListener('DOMContentLoaded', function() {
             threshold: 0.1
         });
 
-        const elementsToObserve = document.querySelectorAll('.project-card, .skill-category, .education-item, .highlight-item');
+        const elementsToObserve = document.querySelectorAll('.project-card, .skill-category, .education-item, .highlight-item, .testimonial-card, .journey-content');
         elementsToObserve.forEach(el => observer.observe(el));
     }
 
@@ -232,8 +239,12 @@ document.addEventListener('DOMContentLoaded', function() {
             const cardCategory = card.getAttribute('data-category');
             if (category === 'all' || cardCategory === category) {
                 card.style.display = 'flex';
+                setTimeout(() => {
+                    card.classList.add('scroll-animation');
+                }, 10);
             } else {
                 card.style.display = 'none';
+                card.classList.remove('scroll-animation');
             }
         });
     }
@@ -287,6 +298,26 @@ document.addEventListener('DOMContentLoaded', function() {
         statsObserver.observe(aboutStats);
     }
 
+    // Skill bars animation
+    const skillBarsObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting && !entry.target.hasAttribute('data-animated')) {
+                const skillFills = entry.target.querySelectorAll('.skill-fill');
+                skillFills.forEach((fill, index) => {
+                    setTimeout(() => {
+                        fill.style.animation = 'fillBar 1.5s ease forwards';
+                    }, index * 100);
+                });
+                entry.target.setAttribute('data-animated', 'true');
+            }
+        });
+    }, { threshold: 0.3 });
+
+    const skillBarContainer = document.querySelector('.skill-bar-container');
+    if (skillBarContainer) {
+        skillBarsObserver.observe(skillBarContainer);
+    }
+
     // Dark mode toggle (optional feature)
     function initDarkMode() {
         const darkModeSetting = localStorage.getItem('darkMode') === 'true';
@@ -335,6 +366,26 @@ document.addEventListener('DOMContentLoaded', function() {
         card.addEventListener('mouseleave', function() {
             card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg)';
             card.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.1)';
+        });
+    });
+
+    // Add testimonial card hover effect
+    const testimonialCards = document.querySelectorAll('.testimonial-card');
+    testimonialCards.forEach(card => {
+        card.addEventListener('mousemove', function(e) {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = ((y - centerY) / centerY) * 4;
+            const rotateY = ((x - centerX) / centerX) * -4;
+
+            card.style.transform = `perspective(600px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+
+        card.addEventListener('mouseleave', function() {
+            card.style.transform = 'perspective(600px) rotateX(0deg) rotateY(0deg)';
         });
     });
 

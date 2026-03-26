@@ -654,10 +654,159 @@ body.dark-mode .project-btn-secondary {
     transform: translateY(-3px);
 }
 
+.project-meta {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.complexity-badge,
+.impact-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.complexity-badge {
+    background: rgba(139, 92, 246, 0.2);
+    color: #8b5cf6;
+}
+
+.impact-badge {
+    background: rgba(16, 185, 129, 0.2);
+    color: #10b981;
+}
+
+body.dark-mode .complexity-badge {
+    background: rgba(168, 85, 247, 0.3);
+    color: #d8b4fe;
+}
+
+body.dark-mode .impact-badge {
+    background: rgba(34, 197, 94, 0.3);
+    color: #86efac;
+}
+
 /* ============ Skills Section ============ */
 .skills {
     padding: 100px 20px;
     background: #f8fafc;
+}
+
+.skills-highlights {
+    margin-bottom: 80px;
+}
+
+.skill-bar-container {
+    background: white;
+    padding: 50px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.skill-bar-container h3 {
+    font-size: 1.8rem;
+    color: var(--text-dark);
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.skill-bars {
+    display: grid;
+    gap: 30px;
+}
+
+.skill-bar-item {
+    animation: slideInLeft 0.6s ease forwards;
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.skill-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.skill-label span:first-child {
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.skill-percentage {
+    font-weight: 700;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.skill-bar {
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+}
+
+.skill-bar::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    border-radius: 10px;
+    animation: fillBar 1.5s ease forwards;
+}
+
+@keyframes fillBar {
+    from {
+        width: 0%;
+    }
+    to {
+        width: var(--bar-width);
+    }
+}
+
+.skill-bar-item:nth-child(1) .skill-bar::after {
+    --bar-width: 95%;
+    animation-delay: 0.1s;
+}
+
+.skill-bar-item:nth-child(2) .skill-bar::after {
+    --bar-width: 90%;
+    animation-delay: 0.2s;
+}
+
+.skill-bar-item:nth-child(3) .skill-bar::after {
+    --bar-width: 88%;
+    animation-delay: 0.3s;
+}
+
+.skill-bar-item:nth-child(4) .skill-bar::after {
+    --bar-width: 85%;
+    animation-delay: 0.4s;
+}
+
+.skill-bar-item:nth-child(5) .skill-bar::after {
+    --bar-width: 78%;
+    animation-delay: 0.5s;
 }
 
 .skills-grid {
@@ -721,6 +870,201 @@ body.dark-mode .project-btn-secondary {
 .skill-list li:hover {
     color: var(--primary-color);
     padding-left: 30px;
+}
+
+/* ============ Experience/Journey Section ============ */
+.experience {
+    padding: 100px 20px;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+}
+
+.journey-timeline {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    padding: 20px 0;
+}
+
+.journey-timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--gradient);
+}
+
+.journey-item {
+    margin-bottom: 50px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    position: relative;
+}
+
+.journey-item:nth-child(even) {
+    direction: rtl;
+}
+
+.journey-item:nth-child(even) > div {
+    direction: ltr;
+}
+
+.journey-marker {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 40px;
+    background: white;
+    border: 4px solid var(--gradient);
+    border-radius: 50%;
+    top: 30px;
+    box-shadow: 0 0 0 6px rgba(99, 102, 241, 0.1);
+    transition: all 0.3s ease;
+}
+
+.journey-item:hover .journey-marker {
+    transform: translateX(-50%) scale(1.2);
+    box-shadow: 0 0 0 12px rgba(99, 102, 241, 0.15);
+}
+
+.journey-content {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+}
+
+.journey-item:hover .journey-content {
+    box-shadow: 0 10px 40px rgba(99, 102, 241, 0.15);
+    transform: translateY(-5px);
+}
+
+.journey-date {
+    display: inline-block;
+    background: rgba(99, 102, 241, 0.1);
+    color: var(--primary-color);
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.journey-content h3 {
+    font-size: 1.3rem;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+}
+
+.journey-content p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.journey-tags {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.journey-tags span {
+    display: inline-block;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+    color: var(--primary-color);
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* ============ Testimonials Section ============ */
+.testimonials {
+    padding: 100px 20px;
+    background: white;
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.testimonial-card {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+    border: 2px solid rgba(99, 102, 241, 0.1);
+    padding: 40px;
+    border-radius: 16px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.testimonial-card::before {
+    content: '"';
+    position: absolute;
+    top: -20px;
+    left: 20px;
+    font-size: 6rem;
+    color: rgba(99, 102, 241, 0.1);
+    font-family: Georgia, serif;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(99, 102, 241, 0.15);
+    border-color: rgba(99, 102, 241, 0.2);
+}
+
+.testimonial-stars {
+    margin-bottom: 20px;
+    color: #fbbf24;
+}
+
+.testimonial-stars i {
+    font-size: 1.1rem;
+    margin-right: 5px;
+}
+
+.testimonial-text {
+    color: var(--text-light);
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 25px;
+    font-style: italic;
+    position: relative;
+    z-index: 1;
+}
+
+.testimonial-author {
+    border-top: 2px solid rgba(99, 102, 241, 0.1);
+    padding-top: 20px;
+}
+
+.testimonial-author h4 {
+    color: var(--text-dark);
+    font-size: 1rem;
+    margin-bottom: 5px;
+}
+
+.testimonial-author p {
+    color: var(--primary-color);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+body.dark-mode .testimonial-card {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(139, 92, 246, 0.15) 100%);
+    border-color: rgba(99, 102, 241, 0.2);
 }
 
 /* ============ Education Section ============ */
@@ -1032,6 +1376,31 @@ body.dark-mode .project-btn-secondary {
 
     .card-content i {
         font-size: 3rem;
+    }
+
+    .journey-timeline::before {
+        left: 20px;
+    }
+
+    .journey-item {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .journey-item:nth-child(even) {
+        direction: ltr;
+    }
+
+    .journey-marker {
+        left: 20px;
+    }
+
+    .testimonials-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skill-bar-container {
+        padding: 30px;
     }
 }
 
