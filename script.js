@@ -217,12 +217,34 @@ document.addEventListener('DOMContentLoaded', function() {
         type();
     }
 
-    // Optional: Uncomment to enable typing effect
-    // const heroTitle = document.querySelector('.hero-title');
-    // if (heroTitle) {
-    //     const originalText = heroTitle.textContent;
-    //     typeEffect(heroTitle, originalText);
-    // }
+    const heroTitle = document.querySelector('.hero-title');
+    if (heroTitle) {
+        const originalText = heroTitle.textContent;
+        typeEffect(heroTitle, originalText, 45);
+    }
+
+    // Project filter functionality
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    function filterProjects(category) {
+        projectCards.forEach(card => {
+            const cardCategory = card.getAttribute('data-category');
+            if (category === 'all' || cardCategory === category) {
+                card.style.display = 'flex';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            filterProjects(btn.getAttribute('data-filter'));
+        });
+    });
 
     // Counter animation for stats
     function animateCounter(element, target, duration = 2000) {
@@ -267,19 +289,52 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Dark mode toggle (optional feature)
     function initDarkMode() {
-        const darkModeToggle = localStorage.getItem('darkMode') === 'true';
-        if (darkModeToggle) {
+        const darkModeSetting = localStorage.getItem('darkMode') === 'true';
+        if (darkModeSetting) {
             document.body.classList.add('dark-mode');
+            const themeIcon = document.querySelector('#themeToggle i');
+            if (themeIcon) themeIcon.classList.replace('fa-moon', 'fa-sun');
         }
+    }
+
+    function toggleDarkMode() {
+        document.body.classList.toggle('dark-mode');
+        const active = document.body.classList.contains('dark-mode');
+        localStorage.setItem('darkMode', active.toString());
+
+        const themeIcon = document.querySelector('#themeToggle i');
+        if (themeIcon) {
+            themeIcon.classList.toggle('fa-moon');
+            themeIcon.classList.toggle('fa-sun');
+        }
+    }
+
+    const themeToggle = document.getElementById('themeToggle');
+    if (themeToggle) {
+        themeToggle.addEventListener('click', toggleDarkMode);
     }
 
     initDarkMode();
 
     // Add more interactivity
-    const projectCards = document.querySelectorAll('.project-card');
-    projectCards.forEach(card => {
-        card.addEventListener('mouseenter', function() {
-            this.style.transition = 'all 0.3s ease';
+    const nProjectCards = document.querySelectorAll('.project-card');
+    nProjectCards.forEach(card => {
+        card.addEventListener('mousemove', function(e) {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = ((y - centerY) / centerY) * 6;
+            const rotateY = ((x - centerX) / centerX) * -6;
+
+            card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            card.style.boxShadow = `0 25px 40px rgba(0, 0, 0, 0.2)`;
+        });
+
+        card.addEventListener('mouseleave', function() {
+            card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg)';
+            card.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.1)';
         });
     });
 

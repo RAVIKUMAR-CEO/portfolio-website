@@ -390,6 +390,102 @@ body {
     background: white;
 }
 
+.project-filters {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    border: 2px solid var(--border-color);
+    background: white;
+    color: var(--text-dark);
+    padding: 10px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 600;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+    border-color: transparent;
+}
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 2px solid var(--border-color);
+    color: var(--text-dark);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    margin-left: 15px;
+}
+
+.theme-toggle:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+body.dark-mode {
+    background: #0b1220;
+    color: #dbeafe;
+}
+
+body.dark-mode .navbar {
+    background: rgba(15, 23, 42, 0.9);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode .nav-link {
+    color: #cbd5e1;
+}
+
+body.dark-mode .theme-toggle {
+    border-color: #94a3b8;
+    color: #94a3b8;
+}
+
+body.dark-mode .section-title,
+body.dark-mode .project-content h3,
+body.dark-mode .skill-category h3,
+body.dark-mode .education-details h3,
+body.dark-mode .contact-info h4 {
+    color: #e2e8f0;
+}
+
+body.dark-mode .project-card,
+body.dark-mode .skill-category,
+body.dark-mode .about-stats .stat,
+body.dark-mode .highlight-item,
+body.dark-mode .contact-form,
+body.dark-mode .education-item,
+body.dark-mode .footer {
+    background: #111827;
+    color: #cbd5e1;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.45);
+}
+
+body.dark-mode .btn-primary,
+body.dark-mode .project-btn,
+body.dark-mode .project-btn-secondary,
+body.dark-mode .social-btn {
+    background: linear-gradient(135deg, #889cff, #7d5cff);
+    color: #fff;
+}
+
+body.dark-mode .project-btn-secondary {
+    border-color: #a5b4fc;
+}
+
 .projects-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
